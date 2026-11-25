@@ -20,11 +20,11 @@ const ctx = c.getContext('2d');
 ctx.scale(scale, scale);
 
 // Background
-ctx.fillStyle = this.dark ? '#111827' : '#ffffff';
+ctx.fillStyle = this.dark ? '#0a0f1a' : '#ffffff';
 ctx.fillRect(0, 0, w, h);
 
 // Grid dots
-ctx.fillStyle = this.dark ? '#1f2937' : '#e5e7eb';
+ctx.fillStyle = this.dark ? '#1a2236' : '#e5e7eb';
 for (let gx = 0; gx < w; gx += 24) {
     for (let gy = 0; gy < h; gy += 24) {
         ctx.beginPath(); ctx.arc(gx, gy, 0.8, 0, Math.PI * 2); ctx.fill();
@@ -43,7 +43,7 @@ ctx.fillText(this.circuit.targetModel + (this.circuit.description ? ' — ' + th
 const ox = pad - minX, oy = pad - minY + headerH;
 const lineCol = this.dark ? 'rgba(129,140,248,0.7)' : 'rgba(99,102,241,0.5)';
 const dotCol = this.dark ? '#a5b4fc' : '#6366f1';
-const lblBg = this.dark ? 'rgba(31,41,55,0.9)' : 'rgba(255,255,255,0.95)';
+const lblBg = this.dark ? 'rgba(10,15,26,0.9)' : 'rgba(255,255,255,0.95)';
 const lblCol = this.dark ? '#d1d5db' : '#4b5563';
 
 // Edges
@@ -103,14 +103,14 @@ bs.forEach(b => {
 
     ctx.shadowColor = this.dark ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.1)';
     ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
-    ctx.fillStyle = this.dark ? '#1f2937' : '#ffffff';
+    ctx.fillStyle = this.dark ? '#0f172a' : '#ffffff';
     ctx.beginPath();
     ctx.moveTo(x+cr,y); ctx.lineTo(x+_NW-cr,y); ctx.quadraticCurveTo(x+_NW,y,x+_NW,y+cr);
     ctx.lineTo(x+_NW,y+_NH-cr); ctx.quadraticCurveTo(x+_NW,y+_NH,x+_NW-cr,y+_NH);
     ctx.lineTo(x+cr,y+_NH); ctx.quadraticCurveTo(x,y+_NH,x,y+_NH-cr);
     ctx.lineTo(x,y+cr); ctx.quadraticCurveTo(x,y,x+cr,y); ctx.closePath(); ctx.fill();
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = this.dark ? '#374151' : '#e5e7eb'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = this.dark ? '#1e293b' : '#e5e7eb'; ctx.lineWidth = 1; ctx.stroke();
 
     ctx.fillStyle = col;
     ctx.beginPath(); ctx.moveTo(x+cr,y); ctx.lineTo(x+_NW-cr,y); ctx.quadraticCurveTo(x+_NW,y,x+_NW,y+cr);
@@ -146,7 +146,7 @@ bs.forEach(b => {
 });
 
 // Watermark
-ctx.fillStyle = this.dark ? '#374151' : '#d1d5db';
+ctx.fillStyle = this.dark ? '#1e293b' : '#d1d5db';
 ctx.font = '10px system-ui,sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
 ctx.fillText('Laravel Workflow — ' + new Date().toLocaleDateString('fr-FR'), w-20, h-12);
 

@@ -18,6 +18,7 @@ class BasketResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'circuit_id' => $this->circuit_id,
             'name' => $this->name,
             'status' => $this->status,
             'color' => $this->color,

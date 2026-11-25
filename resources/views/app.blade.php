@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full" :class="{'dark': dark}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -318,7 +318,9 @@
             /** Toggle dark mode and persist preference */
             toggleDark() {
                 this.dark = !this.dark;
+                document.documentElement.classList.toggle('dark', this.dark);
                 localStorage.setItem('wf-dark', this.dark ? '1' : '0');
+                this.$nextTick(() => this.drawEdges());
             },
 
             /**
@@ -572,6 +574,8 @@
 
             /** Initialize the app — select the first circuit if available */
             boot() {
+                document.documentElement.classList.toggle('dark', this.dark);
+
                 if (this.circuits.length) {
                     this.selectCircuit(this.circuits[0]);
                 }
@@ -1144,17 +1148,17 @@
 
                 const isDark = this.dark;
 
-                // Color palette (theme-aware)
+                // Color palette (theme-aware — matches Angular canvas-renderer)
                 const colors = {
-                    line:        isDark ? 'rgba(129,140,248,0.6)' : 'rgba(99,102,241,0.4)',
-                    lineSelected: isDark ? '#fbbf24' : '#4f46e5',
-                    dot:         isDark ? '#a5b4fc' : '#6366f1',
-                    dotSelected: isDark ? '#fbbf24' : '#4338ca',
-                    flow:        isDark ? 'rgba(165,180,252,0.8)' : 'rgba(99,102,241,0.7)',
-                    flowSelected: isDark ? 'rgba(251,191,36,0.9)' : 'rgba(79,70,229,0.9)',
-                    labelBg:     isDark ? 'rgba(31,41,55,0.85)' : 'rgba(255,255,255,0.9)',
-                    labelText:   isDark ? '#d1d5db' : '#4b5563',
-                    shadow:      isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.06)',
+                    line:         isDark ? 'rgba(129,140,248,0.5)' : 'rgba(99,102,241,0.35)',
+                    lineSelected: isDark ? '#818cf8' : '#6366f1',
+                    dot:          isDark ? '#a5b4fc' : '#6366f1',
+                    dotSelected:  isDark ? '#c7d2fe' : '#4f46e5',
+                    flow:         isDark ? 'rgba(129,140,248,0.4)' : 'rgba(99,102,241,0.3)',
+                    flowSelected: isDark ? 'rgba(199,210,254,0.6)' : 'rgba(79,70,229,0.5)',
+                    labelBg:      isDark ? 'rgba(10,15,26,0.9)' : 'rgba(255,255,255,0.95)',
+                    labelText:    isDark ? '#d1d5db' : '#4b5563',
+                    shadow:       isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.06)',
                 };
 
                 // Draw each transition edge

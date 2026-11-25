@@ -20,7 +20,7 @@ class BasketController
             return $basket;
         });
 
-        return response()->json(['basket' => BasketResource::make($basket)], Response::HTTP_CREATED);
+        return response()->json(BasketResource::make($basket->load('previous')), Response::HTTP_CREATED);
     }
 
     public function update(BasketRequest $request, Basket $basket): BasketResource

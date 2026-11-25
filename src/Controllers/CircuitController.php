@@ -27,7 +27,9 @@ class CircuitController
     {
         $circuit = Circuit::create($request->validated());
 
-        return response()->json(['circuit' => CircuitResource::make($circuit)], Response::HTTP_CREATED);
+        return CircuitResource::make($circuit)
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
     }
 
     public function update(CircuitRequest $request, Circuit $circuit): CircuitResource
