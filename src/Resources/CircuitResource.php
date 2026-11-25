@@ -24,7 +24,7 @@ class CircuitResource extends JsonResource
             /** Le nom du circuit */
             'name' => $this->name,
             /** Le modèle du circuit */
-            'model' => $this->targetModel,
+            'targetModel' => $this->targetModel,
             /** La description du circuit */
             'description' => $this->description,
             /** Les rôles autorisés */
