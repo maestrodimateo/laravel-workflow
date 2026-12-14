@@ -936,7 +936,7 @@ class WorkflowManager
 
     public function basketsForRoles(array $roles, ?string $circuitId = null): Collection
     {
-        return Basket::forRoles($roles)
+        return Basket::forAccessibleRoles($roles)
             ->when($circuitId ?? $this->circuitId, fn ($q, $id) => $q->where('circuit_id', $id))
             ->with('next')
             ->get();
